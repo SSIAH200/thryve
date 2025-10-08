@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THRYVE - Premium Clothing Marketplace</title> 
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <img src="thryve logo.png" alt="">
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="#brands">Brands</a></li>
+                    <li><a href="#sellers">For Sellers</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="Search for products...">
+                </div>
+                <a href="cart.html"><button class="cart-icon">🛒</button></a>
+                <a href="auth.html" class="auth-buttons">
+                    <button class="login-btn">Login</button>
+                    <button class="signup-btn">Sign Up</button>
+                </a>
+            </div>
+        </div>
+    </header>
+                                                                                                                                                                                                          
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Discover Premium Fashion</h1>
+            <p>Shop from the world's most innovative clothing brands. Quality, style, and sustainability in every piece.</p>
+            <div>
+                <a href="products.html" class="btn">Shop Now</a>
+                <a href="#sellers" class="btn btn-outline">Sell With Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose THRYVE?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Curated Brands</h3>
+                    <p>We partner with the most innovative and sustainable fashion brands from around the world.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Fast Delivery</h3>
+                    <p>Get your orders delivered quickly with our reliable shipping partners and tracking system.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3>Secure Payments</h3>
+                    <p>Our payment system is encrypted and secure, protecting your financial information.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Easy Returns</h3>
+                    <p>Not satisfied? Our hassle-free return policy makes exchanges and refunds simple.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="filter-bar">
+                <div class="filter-tabs">
+                    <div class="filter-tab active">All</div>
+                    <div class="filter-tab">Hoodies</div>
+                    <div class="filter-tab">Shirts</div>
+                    <div class="filter-tab">Shorts</div>
+                    <div class="filter-tab">New Arrivals</div>
+                    <div class="filter-tab">Sale</div>
+
+                </div>
+               
+            </div>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Lotte _ Hoodie als Symbol der Selbstliebe - Orange _ XS.jpeg" alt="Premium Jacket">
+                        <div class="product-badge">New</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="brand-name">UrbanStyle</div>
+                        <h3 class="product-title">Premium Cotton Jacket</h3>
+                        <div class="product-price">₦12999.99</div>
+                        <div class="product-rating">
+                            ★★★★★ <span>(42)</span>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Relaxed Fit Stone Washed Jeans _ boohooMAN UK.jpeg" alt="Designer Dress">
+                        <div class="product-badge">Sale</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="brand-name">Elegance</div>
+                        <h3 class="product-title">Summer Linen Dress</h3>
+                        <div class="product-price">₦8999.99 <span style="text-decoration: line-through; color: #999; font-size: 14px;">₦14999.99</span></div>
+                        <div class="product-rating">
+                            ★★★★☆ <span>(31)</span>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Safari Blue Hoodie.jpeg" alt="Streetwear Hoodie">
+                    </div>
+                    <div class="product-info">
+                        <div class="brand-name">StreetWear Co.</div>
+                        <h3 class="product-title">Organic Cotton Hoodie</h3>
+                        <div class="product-price">₦7999.99</div>
+                        <div class="product-rating">
+                            ★★★★★ <span>(57)</span>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Cotton On Men's Super Baggy Jort in Y2K Washed Blue at Nordstrom, Size 28.jpeg" alt="Classic Jeans">
+                        <div class="product-badge">Bestseller</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="brand-name">Denim Masters</div>
+                        <h3 class="product-title">Slim Fit Jeans</h3>
+                        <div class="product-price">₦9999.99</div>
+                        <div class="product-rating">
+                            ★★★★☆ <span>(78)</span>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Women's Clothing _ Fashion Clothes for Men, Women & Kids Online.jpeg" alt="Summer T-Shirt">
+                    </div>
+                    <div class="product-info">
+                        <div class="brand-name">EcoWear</div>
+                        <h3 class="product-title">Organic Cotton T-Shirt</h3>
+                        <div class="product-price">₦3999.99</div>
+                        <div class="product-rating">
+                            ★★★★★ <span>(23)</span>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="download (17).jpeg" alt="Luxury Coat">
+                        <div class="product-badge">Premium</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="brand-name">Luxe Collection</div>
+                        <h3 class="product-title">Wool Blend Coat</h3>
+                        <div class="product-price">₦24999.99</div>
+                        <div class="product-rating">
+                            ★★★★★ <span>(19)</span>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="download (18).jpeg" alt="Designer Shoes">
+                    </div>
+                    <div class="product-info">
+                        <div class="brand-name">Footwear Studio</div>
+                        <h3 class="product-title">Leather Sneakers</h3>
+                        <div class="product-price">₦15999.99</div>
+                        <div class="product-rating">
+                            ★★★★☆ <span>(45)</span>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Sizes_40-45 Price_65,000 Send a DM to order WhatsApp_08104101651.jpeg" alt="Accessories Set">
+                        <div class="product-badge">New</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="brand-name">Accessory Lab</div>
+                        <h3 class="product-title">Designer Accessories Set</h3>
+                        <div class="product-price">₦6999.99</div>
+                        <div class="product-rating">
+                            ★★★★☆ <span>(33)</span>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands" id="brands">
+        <div class="container">
+            <h2 class="section-title" style="color: var(--white);">Our Partner Brands</h2>
+            <div class="brands-grid">
+                <div class="brand-logo">
+                    <img src="https://placehold.co/120x60/FFF900/111111?text=URBAN" alt="UrbanStyle">
+                </div>
+                <div class="brand-logo">
+                    <img src="https://placehold.co/120x60/FFF900/111111?text=ELEGANCE" alt="Elegance">
+                </div>
+                <div class="brand-logo">
+                    <img src="https://placehold.co/120x60/FFF900/111111?text=STREETWEAR" alt="StreetWear Co.">
+                </div>
+                <div class="brand-logo">
+                    <img src="https://placehold.co/120x60/FFF900/111111?text=DENIM" alt="Denim Masters">
+                </div>
+                <div class="brand-logo">
+                    <img src="https://placehold.co/120x60/FFF900/111111?text=ECOWEAR" alt="EcoWear">
+                </div>
+                <div class="brand-logo">
+                    <img src="https://placehold.co/120x60/FFF900/111111?text=LUXE" alt="Luxe Collection">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- For Sellers Section -->
+    <section class="seller-section" id="sellers">
+        <div class="container">
+            <div class="seller-content">
+                <div class="seller-image">
+                    <img src="thryve.jpg" alt="Seller Dashboard">
+                </div>
+                <div class="seller-info">
+                    <h2>Become a Seller</h2>
+                    <p>Join our marketplace and reach thousands of fashion enthusiasts. We provide the platform, tools, and support you need to grow your brand.</p>
+                    
+                    <div class="benefits-list">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">✓</div>
+                            <div>Access to our growing customer base</div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">✓</div>
+                            <div>Secure payment processing and payouts</div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">✓</div>
+                            <div>Marketing and promotional support</div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">✓</div>
+                            <div>Analytics and sales insights dashboard</div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">✓</div>
+                            <div>Inventory and order management tools</div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn open-seller-modal">Start Selling Today</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-content">"THRYVE has completely changed how I shop for clothes. The quality is exceptional, and I love discovering new sustainable brands. Fast shipping and excellent customer service!"</p>
+                    <div class="customer-info">
+                        <div class="customer-avatar">
+                            <img src="https://placehold.co/100x100/F5F5F5/111111?text=AS" alt="Alex Smith">
+                        </div>
+                        <div>
+                            <div class="customer-name">Alex Smith</div>
+                            <div class="customer-role">Fashion Enthusiast</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-content">"As a brand owner, partnering with THRYVE has been incredible. Their platform is user-friendly, and their support team is always there when I need help. Sales have increased by 40% since joining!"</p>
+                    <div class="customer-info">
+                        <div class="customer-avatar">
+                            <img src="https://placehold.co/100x100/F5F5F5/111111?text=JS" alt="Jamie Stevens">
+                        </div>
+                        <div>
+                            <div class="customer-name">Jamie Stevens</div>
+                            <div class="customer-role">Founder, EcoWear</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-content">"I was skeptical at first, but the clothes I ordered exceeded my expectations. The fit is perfect, and the materials are high-quality. Plus, the return process was so easy when I needed to exchange a size."</p>
+                    <div class="customer-info">
+                        <div class="customer-avatar">
+                            <img src="https://placehold.co/100x100/F5F5F5/111111?text=MR" alt="Morgan Reed">
+                        </div>
+                        <div>
+                            <div class="customer-name">Morgan Reed</div>
+                            <div class="customer-role">Loyal Customer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>THRYVE</h3>
+                    <p style="color: var(--grey); margin-bottom: 20px;">The premier marketplace for innovative fashion brands and style-conscious shoppers.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">f</a>
+                        <a href="#" class="social-link">t</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">ig</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Men's Clothing</a></li>
+                        <li><a href="#">Women's Clothing</a></li>
+                        <li><a href="#">Accessories</a></li>
+                        <li><a href="#">Sale Items</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>For Brands</h3>
+                    <ul>
+                        <li><a href="#" class="open-seller-modal">Sell With Us</a></li>
+                        <li><a href="#">Seller Dashboard</a></li>
+                        <li><a href="#">Brand Guidelines</a></li>
+                        <li><a href="#">Seller Support</a></li>
+                        <li><a href="#">Commission Structure</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Order Tracking</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Terms & Privacy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2023 THRYVE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Seller Registration Modal -->
+    <div class="modal" id="sellerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Become a Seller on THRYVE</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 20px; color: var(--grey-dark);">Fill out the form below to apply as a brand partner. Our team will review your application and get back to you within 3-5 business days.</p>
+                <form id="sellerForm">
+                    <div class="form-group">
+                        <label for="brandName">Brand Name</label>
+                        <input type="text" id="brandName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactName">Contact Name</label>
+                        <input type="text" id="contactName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Product Category</label>
+                        <select id="category" required>
+                            <option value="">Select a category</option>
+                            <option value="men">Men's Clothing</option>
+                            <option value="women">Women's Clothing</option>
+                            <option value="accessories">Accessories</option>
+                            <option value="footwear">Footwear</option>
+                            <option value="activewear">Activewear</option>
+                            <option value="luxury">Luxury</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Brand Description</label>
+                        <textarea id="description" placeholder="Tell us about your brand, your story, and what makes your products unique..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="website">Brand Website (if available)</label>
+                        <input type="url" id="website">
+                    </div>
+                    <button type="submit" class="btn submit-btn">Submit Application</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal functionality
+        const sellerModal = document.getElementById('sellerModal');
+        const openSellerModalBtn = document.querySelector('.open-seller-modal');
+        const closeModalBtn = document.querySelector('.close-modal');
+        const sellerForm = document.getElementById('sellerForm');
+
+        openSellerModalBtn.addEventListener('click', () => {
+            sellerModal.classList.add('active');
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            sellerModal.classList.remove('active');
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === sellerModal) {
+                sellerModal.classList.remove('active');
+            }
+        });
+
+        sellerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your application! Our team will review your information and contact you soon.');
+            sellerModal.classList.remove('active');
+            sellerForm.reset();
+        });
+
+        // Filter tabs functionality
+        const filterTabs = document.querySelectorAll('.filter-tab');
+        filterTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                filterTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+
+        // View buttons functionality
+        const viewButtons = document.querySelectorAll('.view-btn');
+        viewButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                viewButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        // Add to cart functionality
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                button.textContent = 'Added!';
+                button.style.backgroundColor = '#4CAF50';
+                setTimeout(() => {
+                    button.textContent = 'Add to Cart';
+                    button.style.backgroundColor = '';
+                }, 1500);
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.15)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>

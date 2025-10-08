@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THRYVE - All Products</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .products-header {
+            background: var(--grey-light);
+            padding: 40px 0;
+            margin-bottom: 40px;
+        }
+
+        .filters-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .filter-select {
+            padding: 8px 15px;
+            border: 1px solid var(--grey);
+            border-radius: 5px;
+            background: var(--white);
+            min-width: 150px;
+        }
+
+        .sort-select {
+            padding: 8px 15px;
+            border: 1px solid var(--grey);
+            border-radius: 5px;
+            background: var(--white);
+        }
+
+        .grid-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .grid-option {
+            padding: 8px;
+            border: 1px solid var(--grey);
+            border-radius: 5px;
+            background: var(--white);
+            cursor: pointer;
+        }
+
+        .grid-option.active {
+            background: var(--lemon);
+            border-color: var(--lemon);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .product-card {
+            border: 1px solid var(--grey);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px 10px;
+            background: var(--lemon);
+            color: var(--black);
+            border-radius: 3px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .brand-name {
+            color: var(--grey-dark);
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: var(--black);
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--black);
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 10px;
+            background: var(--black);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: var(--lemon);
+            color: var(--black);
+        }
+
+        .toast-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--black);
+            color: var(--white);
+            padding: 15px 25px;
+            border-radius: 5px;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        .page-button {
+            padding: 8px 15px;
+            border: 1px solid var(--grey);
+            background: var(--white);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .page-button.active {
+            background: var(--lemon);
+            border-color: var(--lemon);
+            color: var(--black);
+        }
+
+        .page-button:hover:not(.active) {
+            background: var(--grey-light);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html">
+                <img src="thryve logo.png" alt="THRYVE Logo">
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html" class="active">Products</a></li>
+                    <li><a href="brand-owners.html">For Sellers</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="Search for products...">
+                </div>
+                <a href="cart.html" class="cart-icon" id="cartIcon">🛒
+                    <span class="cart-count">0</span>
+                </a>
+                <a href="auth.html" class="auth-buttons">
+                    <button class="login-btn">Login</button>
+                    <button class="signup-btn">Sign Up</button>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Products Header -->
+    <section class="products-header">
+        <div class="container">
+            <h1>All Products</h1>
+            <p>Discover our curated collection from top brands</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <!-- Filters Bar -->
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <select class="filter-select" id="brandFilter">
+                        <option value="">All Brands</option>
+                        <option value="urbanstyle">UrbanStyle</option>
+                        <option value="elegance">Elegance</option>
+                        <option value="streetwear">StreetWear Co.</option>
+                        <option value="denim">Denim Masters</option>
+                    </select>
+                    <select class="filter-select" id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="shoes">Shoes</option>
+                        <option value="accessories">Accessories</option>
+                    </select>
+                    <select class="filter-select" id="priceFilter">
+                        <option value="">Price Range</option>
+                        <option value="0-50">₦0 - ₦50</option>
+                        <option value="50-100">₦50 - ₦100</option>
+                        <option value="100-200">₦100 - ₦200</option>
+                        <option value="200+">₦200+</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select class="sort-select" id="sortProducts">
+                        <option value="featured">Featured</option>
+                        <option value="newest">Newest</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                    <div class="grid-options">
+                        <button class="grid-option active" data-grid="4">🔲</button>
+                        <button class="grid-option" data-grid="3">📱</button>
+                        <button class="grid-option" data-grid="2">💻</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="product-grid" id="productsGrid"></div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-button active">1</button>
+                <button class="page-button">2</button>
+                <button class="page-button">3</button>
+                <button class="page-button">4</button>
+                <button class="page-button">5</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="toast-notification" id="toastNotification"></div>
+
+    <script>
+        // Sample product data
+        const products = [
+            {
+                id: 1,
+                brand: 'UrbanStyle',
+                name: 'Premium Cotton Jacket',
+                price: 129.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Premium+Jacket',
+                category: 'clothing',
+                badge: 'New'
+            },
+            {
+                id: 2,
+                brand: 'Elegance',
+                name: 'Summer Linen Dress',
+                price: 89.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Designer+Dress',
+                category: 'clothing',
+                badge: 'Sale'
+            },
+            {
+                id: 3,
+                brand: 'StreetWear Co.',
+                name: 'Urban Cargo Pants',
+                price: 79.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Cargo+Pants',
+                category: 'clothing'
+            },
+            {
+                id: 4,
+                brand: 'Luxe Collection',
+                name: 'Leather Crossbody Bag',
+                price: 199.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Leather+Bag',
+                category: 'accessories',
+                badge: 'Premium'
+            },
+            {
+                id: 5,
+                brand: 'Footwear Studio',
+                name: 'Classic Leather Boots',
+                price: 159.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Leather+Boots',
+                category: 'shoes'
+            },
+            {
+                id: 6,
+                brand: 'Denim Masters',
+                name: 'Vintage Wash Jeans',
+                price: 99.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Vintage+Jeans',
+                category: 'clothing',
+                badge: 'Bestseller'
+            },
+            {
+                id: 7,
+                brand: 'EcoWear',
+                name: 'Organic Cotton T-Shirt',
+                price: 34.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Cotton+Tee',
+                category: 'clothing'
+            },
+            {
+                id: 8,
+                brand: 'Elegance',
+                name: 'Silk Evening Gown',
+                price: 299.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Evening+Gown',
+                category: 'clothing',
+                badge: 'Luxury'
+            },
+            {
+                id: 9,
+                brand: 'UrbanStyle',
+                name: 'Hooded Windbreaker',
+                price: 89.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Windbreaker',
+                category: 'clothing'
+            },
+            {
+                id: 10,
+                brand: 'Accessory Lab',
+                name: 'Statement Necklace',
+                price: 49.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Necklace',
+                category: 'accessories'
+            },
+            {
+                id: 11,
+                brand: 'Footwear Studio',
+                name: 'Running Sneakers',
+                price: 129.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Sneakers',
+                category: 'shoes',
+                badge: 'New'
+            },
+            {
+                id: 12,
+                brand: 'StreetWear Co.',
+                name: 'Graphic Hoodie',
+                price: 69.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Hoodie',
+                category: 'clothing'
+            },
+            {
+                id: 13,
+                brand: 'Luxe Collection',
+                name: 'Designer Sunglasses',
+                price: 179.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Sunglasses',
+                category: 'accessories',
+                badge: 'Premium'
+            },
+            {
+                id: 14,
+                brand: 'EcoWear',
+                name: 'Recycled Denim Jacket',
+                price: 119.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Denim+Jacket',
+                category: 'clothing',
+                badge: 'Eco-Friendly'
+            },
+            {
+                id: 15,
+                brand: 'Elegance',
+                name: 'Pleated Midi Skirt',
+                price: 79.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Midi+Skirt',
+                category: 'clothing'
+            },
+            {
+                id: 16,
+                brand: 'Denim Masters',
+                name: 'High-Waist Shorts',
+                price: 59.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Denim+Shorts',
+                category: 'clothing'
+            },
+            {
+                id: 17,
+                brand: 'Accessory Lab',
+                name: 'Leather Watch',
+                price: 149.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Watch',
+                category: 'accessories',
+                badge: 'Bestseller'
+            },
+            {
+                id: 18,
+                brand: 'UrbanStyle',
+                name: 'Cargo Shorts',
+                price: 49.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Cargo+Shorts',
+                category: 'clothing'
+            },
+            {
+                id: 19,
+                brand: 'Footwear Studio',
+                name: 'Summer Sandals',
+                price: 69.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Sandals',
+                category: 'shoes'
+            },
+            {
+                id: 20,
+                brand: 'Luxe Collection',
+                name: 'Silk Scarf',
+                price: 89.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Silk+Scarf',
+                category: 'accessories'
+            },
+            {
+                id: 21,
+                brand: 'StreetWear Co.',
+                name: 'Oversized Sweater',
+                price: 79.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Sweater',
+                category: 'clothing',
+                badge: 'New'
+            },
+            {
+                id: 22,
+                brand: 'EcoWear',
+                name: 'Hemp Canvas Backpack',
+                price: 89.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Backpack',
+                category: 'accessories',
+                badge: 'Eco-Friendly'
+            },
+            {
+                id: 23,
+                brand: 'Elegance',
+                name: 'Satin Blouse',
+                price: 69.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Blouse',
+                category: 'clothing'
+            },
+            {
+                id: 24,
+                brand: 'Denim Masters',
+                name: 'Distressed Jeans',
+                price: 109.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Distressed+Jeans',
+                category: 'clothing'
+            },
+            {
+                id: 25,
+                brand: 'Footwear Studio',
+                name: 'Ankle Boots',
+                price: 139.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Ankle+Boots',
+                category: 'shoes',
+                badge: 'Sale'
+            },
+            {
+                id: 26,
+                brand: 'Accessory Lab',
+                name: 'Leather Belt',
+                price: 45.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Belt',
+                category: 'accessories'
+            },
+            {
+                id: 27,
+                brand: 'UrbanStyle',
+                name: 'Bomber Jacket',
+                price: 149.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Bomber+Jacket',
+                category: 'clothing',
+                badge: 'Trending'
+            },
+            {
+                id: 28,
+                brand: 'Luxe Collection',
+                name: 'Designer Wallet',
+                price: 129.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Wallet',
+                category: 'accessories',
+                badge: 'Premium'
+            },
+            {
+                id: 29,
+                brand: 'StreetWear Co.',
+                name: 'Track Pants',
+                price: 59.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Track+Pants',
+                category: 'clothing'
+            },
+            {
+                id: 30,
+                brand: 'EcoWear',
+                name: 'Bamboo Fiber Socks',
+                price: 14.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Socks',
+                category: 'accessories',
+                badge: 'Eco-Friendly'
+            },
+            {
+                id: 31,
+                brand: 'Elegance',
+                name: 'Cashmere Sweater',
+                price: 199.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Cashmere',
+                category: 'clothing',
+                badge: 'Luxury'
+            },
+            {
+                id: 32,
+                brand: 'Footwear Studio',
+                name: 'Slip-On Loafers',
+                price: 89.99,
+                image: 'https://placehold.co/300x400/F5F5F5/111111?text=Loafers',
+                category: 'shoes'
+            }
+        ];
+
+        // Cart functionality
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        updateCartCount();
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                cart.push(product);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartCount();
+                showToast('Product added to cart!');
+            }
+        }
+
+        function updateCartCount() {
+            const cartCount = document.querySelector('.cart-count');
+            cartCount.textContent = cart.length;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Render products
+        function renderProducts(productsToRender = products) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = productsToRender.map(product => `
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                        ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                    </div>
+                    <div class="product-info">
+                        <div class="brand-name">${product.brand}</div>
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-price">₦${product.price}</div>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize page
+        renderProducts();
+
+        // Filter functionality
+        document.getElementById('brandFilter').addEventListener('change', filterProducts);
+        document.getElementById('categoryFilter').addEventListener('change', filterProducts);
+        document.getElementById('priceFilter').addEventListener('change', filterProducts);
+        document.getElementById('sortProducts').addEventListener('change', sortProducts);
+
+        function filterProducts() {
+            const brand = document.getElementById('brandFilter').value;
+            const category = document.getElementById('categoryFilter').value;
+            const priceRange = document.getElementById('priceFilter').value;
+
+            let filtered = products;
+
+            if (brand) {
+                filtered = filtered.filter(p => p.brand.toLowerCase() === brand.toLowerCase());
+            }
+            if (category) {
+                filtered = filtered.filter(p => p.category === category);
+            }
+            if (priceRange) {
+                const [min, max] = priceRange.split('-').map(Number);
+                filtered = filtered.filter(p => {
+                    if (max) {
+                        return p.price >= min && p.price <= max;
+                    }
+                    return p.price >= min;
+                });
+            }
+
+            renderProducts(filtered);
+        }
+
+        function sortProducts() {
+            const sortBy = document.getElementById('sortProducts').value;
+            let sorted = [...products];
+
+            switch (sortBy) {
+                case 'price-low':
+                    sorted.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    sorted.sort((a, b) => b.price - a.price);
+                    break;
+                case 'newest':
+                    // Implement based on your data structure
+                    break;
+            }
+
+            renderProducts(sorted);
+        }
+
+        // Grid view options
+        const gridOptions = document.querySelectorAll('.grid-option');
+        gridOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                gridOptions.forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+                const columns = option.dataset.grid;
+                document.getElementById('productsGrid').style.gridTemplateColumns = `repeat(${columns}, 1fr)`;
+            });
+        });
+    </script>
+</body>
+</html>
